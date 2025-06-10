@@ -78,6 +78,11 @@ print(df[['CustomerID', 'Recency', 'Frequency', 'MonetaryValue', 'RFM_Segment']]
 print("\nRFM Segment distribution:")
 print(df['RFM_Segment'].value_counts())
 
+# --- 3.1. Analyze RFM Segment Characteristics ---
+print("\n--- RFM Segment Characteristics (Mean Values) ---")
+segment_characteristics = df.groupby('RFM_Segment')[['Recency', 'Frequency', 'MonetaryValue']].mean()
+print(segment_characteristics)
+
 # --- 4. Churn Prediction ---
 # Generate Churn label: 1 if Recency > 180 days, 0 otherwise
 CHURN_THRESHOLD_DAYS = 180
